@@ -4,6 +4,14 @@
 
 [English](../README.md) | [中文](README-zh.md) | [日本語](README-jp.md) | [Français](README-fr.md) | [한국어](README-kr.md)
 
+
+<p align="center">
+<a href="https://multipost.app">
+  <img src="banners/multipost-readme-banner-800x200.png" alt="MultiPost — 一次编辑，全平台同步发布" width="800" />
+</a>
+</p>
+
+
 > 一键发布内容到多个社交平台的浏览器扩展。
 
 ⭐ 如果这个项目对你有帮助，欢迎给我们一个 star！你的支持是我们前进的动力！⭐
@@ -67,6 +75,13 @@ pnpm build
 ### 开发环境
 
 包管理工具建议使用 `pnpm@latest-9`，Node.js版本20。
+
+
+## 收录与展示
+
+开源目录与列表收录（随合并更新）：
+
+- 官网：[multipost.app](https://multipost.app)
 
 ## Star History
 <a href="https://www.star-history.com/#leaper-one/MultiPost-Extension&leaper-one/multipost-wechat-markdown-editor&Date">

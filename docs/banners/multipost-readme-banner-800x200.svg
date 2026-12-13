@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" role="img" aria-label="MultiPost compact banner">
+  <rect width="800" height="200" fill="#F7F7F8"/>
+  <rect x="12" y="12" width="776" height="176" rx="14" fill="#FFFFFF" stroke="#D8DAE0" stroke-width="2"/>
+  <rect x="28" y="44" width="112" height="112" rx="16" fill="#121214"/>
+  <text x="164" y="92" font-family="system-ui, Segoe UI, sans-serif" font-size="40" font-weight="700" fill="#2C2E33">MultiPost</text>
+  <text x="164" y="130" font-family="system-ui, Segoe UI, sans-serif" font-size="20" fill="#6B7080">Write once, publish everywhere</text>
+  <rect x="700" y="74" width="72" height="52" rx="10" fill="#3B5CCC"/>
+  <text x="736" y="106" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Open</text>
+</svg>
