@@ -1,0 +1,221 @@
+/* GENERATED FILE — DO NOT EDIT DIRECTLY.
+ * Source of truth: packages/theme/src/theme.css
+ * Run `pnpm design:sync` from the monorepo root to regenerate.
+ */
+/* Use system motion preferences without applying state selectors after pseudo-elements. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+}
+
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+@theme static {
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --transition-duration-instant: var(--duration-instant);
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --animate-fade-in: mp-fade-in var(--duration-base) var(--ease-enter) both;
+  --animate-fade-out: mp-fade-out var(--duration-fast) var(--ease-exit) both;
+  --animate-scale-in: mp-scale-in var(--duration-base) var(--ease-enter) both;
+  --animate-scale-out: mp-scale-out var(--duration-fast) var(--ease-exit) both;
+  --animate-slide-up-in: mp-slide-up-in var(--duration-base) var(--ease-enter) both;
+  --animate-slide-up-out: mp-slide-up-out var(--duration-fast) var(--ease-exit) both;
+}
+
+@keyframes mp-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mp-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mp-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mp-scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes mp-slide-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mp-slide-up-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@layer base {
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --radius: 0.5rem;
+    --field-radius: 0.625rem;
+    --field-border-width: 0px;
+    --surface-shadow: none;
+    --field-shadow: none;
+    --tooltip-delay: 450ms;
+    --tooltip-close-delay: 100ms;
+  }
+
+  :root,
+  .light,
+  [data-theme='light'] {
+    --background: oklch(97.8% 0.002 260deg);
+    --foreground: oklch(22% 0.008 260deg);
+    --surface: oklch(100% 0 0deg);
+    --surface-foreground: var(--foreground);
+    --surface-secondary: oklch(95.9% 0.003 260deg);
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: oklch(93.5% 0.004 260deg);
+    --surface-tertiary-foreground: var(--foreground);
+    --default: oklch(95% 0.004 260deg);
+    --default-foreground: var(--foreground);
+    --muted: oklch(49% 0.012 260deg);
+    --accent: oklch(51% 0.205 262deg);
+    --accent-foreground: oklch(100% 0 0deg);
+    --field-background: var(--default);
+    --field-foreground: var(--foreground);
+    --field-placeholder: var(--muted);
+    --overlay: oklch(100% 0 0deg);
+    --overlay-foreground: var(--foreground);
+    --border: oklch(88.5% 0.006 260deg);
+    --separator: oklch(92.2% 0.004 260deg);
+    --focus: var(--accent);
+    --link: var(--accent);
+    --danger: oklch(56% 0.21 26deg);
+    --danger-foreground: oklch(100% 0 0deg);
+  }
+
+  .dark,
+  [data-theme='dark'] {
+    --background: oklch(16% 0.006 260deg);
+    --foreground: oklch(96% 0.002 260deg);
+    --surface: oklch(20.5% 0.008 260deg);
+    --surface-foreground: var(--foreground);
+    --surface-secondary: oklch(25% 0.009 260deg);
+    --surface-secondary-foreground: var(--foreground);
+    --surface-tertiary: oklch(28.5% 0.01 260deg);
+    --surface-tertiary-foreground: var(--foreground);
+    --default: oklch(27% 0.01 260deg);
+    --default-foreground: var(--foreground);
+    --muted: oklch(74% 0.012 260deg);
+    --accent: oklch(74% 0.135 255deg);
+    --accent-foreground: oklch(17% 0.015 260deg);
+    --field-background: var(--default);
+    --field-foreground: var(--foreground);
+    --field-placeholder: var(--muted);
+    --overlay: oklch(25% 0.01 260deg);
+    --overlay-foreground: var(--foreground);
+    --border: oklch(34% 0.012 260deg);
+    --separator: oklch(30% 0.008 260deg);
+    --focus: var(--accent);
+    --link: var(--accent);
+    --danger: oklch(75% 0.145 24deg);
+    --danger-foreground: oklch(17% 0.015 260deg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .button {
+    border-radius: var(--field-radius);
+    font-weight: 500;
+  }
+
+  .link.button {
+    gap: 0.5rem;
+  }
+
+  .button--secondary {
+    --button-fg: var(--foreground);
+  }
+
+  .card {
+    border-radius: calc(var(--radius) * 1.5);
+    box-shadow: none;
+  }
+
+  .tabs__list-container {
+    border-radius: calc(var(--radius) * 1.5);
+  }
+
+  .tabs__tab,
+  .tabs__indicator {
+    border-radius: var(--radius);
+  }
+}

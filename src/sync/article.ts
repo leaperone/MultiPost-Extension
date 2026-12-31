@@ -9,6 +9,7 @@ import { ArticleDaYuHao } from "./article/dayuhao";
 import { ArticleDingduanhao } from "./article/dingduanhao";
 import { ArticleDongchedi } from "./article/dongchedi";
 import { ArticleDouban } from "./article/douban";
+import { ArticleDouyin } from "./article/douyin";
 import { ArticleEastmoney } from "./article/eastmoney";
 import { ArticleGeLongHui } from "./article/gelonghui";
 import { ArticleInfoQ } from "./article/infoq";
@@ -104,7 +105,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     homeUrl: "https://segmentfault.com/write",
     faviconUrl: "https://static.segmentfault.com/main_site_next/d937cc1d/touch-icon.png",
     platformName: chrome.i18n.getMessage("platformSegmentfault"),
-    injectUrl: "https://segmentfault.com/write",
+    injectUrl: "https://segmentfault.com/write?freshman=1",
     injectFunction: ArticleSegmentfault,
     tags: ["CN"],
     accountKey: "segmentfault",
@@ -218,7 +219,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     homeUrl: "https://www.bilibili.com/",
     faviconUrl: "https://www.bilibili.com/favicon.ico",
     platformName: chrome.i18n.getMessage("platformBilibili"),
-    injectUrl: "https://member.bilibili.com/article-text/home?newEditor=-1",
+    injectUrl: "https://member.bilibili.com/york/read-editor",
     injectFunction: ArticleBilibili,
     tags: ["CN"],
     accountKey: "bilibili",
@@ -248,7 +249,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
   ARTICLE_XUEQIU: {
     type: "ARTICLE",
     name: "ARTICLE_XUEQIU",
-    homeUrl: "https://xueqiu.com/",
+    homeUrl: "https://www.xueqiu.com/",
     faviconUrl: "https://assets.imedao.com/images/favicon.png",
     platformName: chrome.i18n.getMessage("platformXueqiu"),
     injectUrl: "https://mp.xueqiu.com/writeV2?position=pc_home_primary",
@@ -262,7 +263,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     homeUrl: "https://weibo.com/",
     faviconUrl: "https://weibo.com/favicon.ico",
     platformName: chrome.i18n.getMessage("platformWeibo"),
-    injectUrl: "https://card.weibo.com/article/v5/editor",
+    injectUrl: "https://card.weibo.com/article/v3/editor",
     injectFunction: ArticleWeibo,
     tags: ["CN"],
     accountKey: "weibo",
@@ -317,7 +318,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     homeUrl: "https://www.infoq.cn/",
     faviconUrl: "https://static001.geekbang.org/infoq/favicon.ico",
     platformName: chrome.i18n.getMessage("platformInfoQ"),
-    injectUrl: "https://xie.infoq.cn/",
+    injectUrl: "https://xie.infoq.cn/draftbox",
     injectFunction: ArticleInfoQ,
     tags: ["CN"],
     accountKey: "infoq",
@@ -328,7 +329,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     homeUrl: "https://www.smzdm.com/",
     faviconUrl: "https://www.smzdm.com/favicon.ico",
     platformName: chrome.i18n.getMessage("platformSMZDM"),
-    injectUrl: "https://zhiyou.smzdm.com/user/article/post",
+    injectUrl: "https://post.smzdm.com/tougao/",
     injectFunction: ArticleSMZDM,
     tags: ["CN"],
     accountKey: "smzdm",
@@ -339,7 +340,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     homeUrl: "https://www.woshipm.com/",
     faviconUrl: "https://www.woshipm.com/favicon.ico",
     platformName: chrome.i18n.getMessage("platformWoshipm"),
-    injectUrl: "https://www.woshipm.com/wp-admin/post-new.php",
+    injectUrl: "https://www.woshipm.com/new",
     injectFunction: ArticleWoshipm,
     tags: ["CN"],
     accountKey: "woshipm",
@@ -386,7 +387,7 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     homeUrl: "https://www.autohome.com.cn/",
     faviconUrl: "https://www.autohome.com.cn/favicon.ico",
     platformName: chrome.i18n.getMessage("platformAutohome"),
-    injectUrl: "https://chejiahao.autohome.com.cn/article/post.html",
+    injectUrl: "https://creator.autohome.com.cn/web/publish/long",
     injectFunction: ArticleAutohome,
     tags: ["CN"],
     accountKey: "autohome",
@@ -522,5 +523,17 @@ export const ArticleInfoMap: Record<string, PlatformInfo> = {
     injectFunction: ArticleXArticle,
     tags: ["International"],
     accountKey: "x",
+  },
+  ARTICLE_DOUYIN: {
+    type: "ARTICLE",
+    name: "ARTICLE_DOUYIN",
+    homeUrl: "https://creator.douyin.com/",
+    faviconUrl: "https://lf1-cdn-tos.bytegoofy.com/goofy/ies/douyin_web/public/favicon.ico",
+    platformName: chrome.i18n.getMessage("platformDouyin"),
+    injectUrl:
+      "https://creator.douyin.com/creator-micro/content/post/article?enter_from=publish_page&media_type=article&type=new",
+    injectFunction: ArticleDouyin,
+    tags: ["CN"],
+    accountKey: "douyin",
   },
 };

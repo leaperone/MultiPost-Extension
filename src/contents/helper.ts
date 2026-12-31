@@ -1,6 +1,7 @@
 import type { PlasmoCSConfig } from "plasmo";
 import { handleBilibiliImageUpload } from "./helper/bilibili";
 import { handleBlueskyImageUpload, handleBlueskyVideoUpload } from "./helper/bluesky";
+import { handleDouyinArticleCoverUpload, prepareDouyinArticleInput } from "./helper/douyin";
 import { handleJianpianUpload, prepareJianpianInput } from "./helper/jianpian";
 import { handleWeiboVideoUpload, prepareWeiboVideoInput } from "./helper/weibo";
 import { handleXiaoheiheImageUpload, handleXiaoheiheVideoUpload } from "./helper/xiaoheihe";
@@ -14,6 +15,7 @@ export const config: PlasmoCSConfig = {
     "https://www.xiaoheihe.cn/creator/editor/*",
     "https://weibo.com/upload/channel*",
     "https://www.jianpian.cn/p/edit*",
+    "https://creator.douyin.com/creator-micro/content/post/article*",
   ],
   world: "MAIN",
   run_at: "document_start",
@@ -35,6 +37,7 @@ document.createElement = (tagName, options) => {
     createdInputs.push(element);
     prepareWeiboVideoInput(element);
     prepareJianpianInput(element);
+    prepareDouyinArticleInput(element);
   }
   return element;
 };
@@ -65,6 +68,8 @@ function handleMessage(event: MessageEvent) {
     handleWeiboVideoUpload(event);
   } else if (data.type === "JIANPIAN_UPLOAD") {
     handleJianpianUpload(event);
+  } else if (data.type === "DOUYIN_ARTICLE_UPLOAD_COVER" || data.type === "DOUYIIN_ARTICLE_UPLOAD_COVER") {
+    handleDouyinArticleCoverUpload(event);
   }
 }
 

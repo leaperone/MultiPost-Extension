@@ -307,22 +307,6 @@
     "message": "Tabs Manager",
     "description": "Title for the Tabs Manager tab in the side panel"
   },
-  "sidepanelTabSummary": {
-    "message": "$1 tabs in $2 groups",
-    "description": "Summary of tabs and groups in the side panel"
-  },
-  "sidepanelLoading": {
-    "message": "Loading tabs…",
-    "description": "Loading state in the side panel"
-  },
-  "sidepanelLoadError": {
-    "message": "Unable to load tabs",
-    "description": "Error state in the side panel"
-  },
-  "sidepanelRetry": {
-    "message": "Try again",
-    "description": "Retry button in the side panel"
-  },
   "sidepanelContentManager": {
     "message": "Note Collection",
     "description": "Title for the Content Manager tab in the side panel"
@@ -1197,5 +1181,100 @@
   "platformTencentVideo": {
     "message": "Tencent Video",
     "description": "Tencent Video platform name"
+  },
+  "publishStatusRunning": {
+    "message": "Filling…"
+  },
+  "publishStatusRunningElapsed": {
+    "message": "Filling… $MIN$ min elapsed",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      }
+    }
+  },
+  "publishStatusFilled": {
+    "message": "Filled — review it on the page, then publish"
+  },
+  "publishStatusFilledAuto": {
+    "message": "Submitted — confirm the result on the page"
+  },
+  "publishStatusNeedsUser": {
+    "message": "Filled — needs your input"
+  },
+  "publishStatusFailed": {
+    "message": "Failed: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "publishErrorNoResult": {
+    "message": "The script returned no result; the page may have changed or the script failed"
+  },
+  "publishSummaryRunning": {
+    "message": "Filling $DONE$/$TOTAL$",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "publishSummaryAllFilled": {
+    "message": "All $COUNT$ platforms filled",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "publishSummaryNeedsUser": {
+    "message": "$FILLED$ filled, $NEEDS_USER$ need your input on the platform",
+    "placeholders": {
+      "filled": {
+        "content": "$1"
+      },
+      "needs_user": {
+        "content": "$2"
+      }
+    }
+  },
+  "publishSummaryPartial": {
+    "message": "$FAILED$ failed, $FILLED$ filled",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "filled": {
+        "content": "$2"
+      }
+    }
+  },
+  "publishSummaryPartialNeedsUser": {
+    "message": "$FAILED$ failed, $FILLED$ filled ($NEEDS_USER$ need your input on the platform)",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "filled": {
+        "content": "$2"
+      },
+      "needs_user": {
+        "content": "$3"
+      }
+    }
+  },
+  "autoClosePausedOnFailure": {
+    "message": "Auto close paused because a platform failed"
+  },
+  "autoClosePausedOnNeedsUser": {
+    "message": "Auto close paused because a platform needs your input"
+  },
+  "syncCloseTabs": {
+    "message": "Also close platform tabs"
   }
 }
