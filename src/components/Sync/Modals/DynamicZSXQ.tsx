@@ -1,4 +1,4 @@
-import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from "@heroui/react";
+import { Button, Modal } from "@heroui/react";
 import { Settings } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getExtraConfig, saveExtraConfig } from "~sync/extraconfig";
@@ -88,11 +88,9 @@ export default function DynamicZsxq({ platformKey }: ZsxqProps) {
     setSelectedGroupIds((prev) => {
       const id = String(groupId);
       if (prev.includes(id)) {
-        // 移除选中状态和对应的URL
         setCustomInjectUrls((urls) => urls.filter((url) => !url.includes(`/group/${id}`)));
         return prev.filter((g) => g !== id);
       }
-      // 添加选中状态和对应的URL
       setCustomInjectUrls((urls) => [...urls, `https://wx.zsxq.com/group/${id}`]);
       return [...prev, id];
     });
@@ -108,50 +106,57 @@ export default function DynamicZsxq({ platformKey }: ZsxqProps) {
 
   return (
     <>
-      <Button variant="light" size="sm" onPress={() => setIsOpen(true)} className="flex items-center gap-1">
-        <Settings className="w-4 h-4" />
+      <Button variant="ghost" size="sm" onPress={() => setIsOpen(true)}>
+        <Settings className="size-4" />
         {selectedGroupIds.length > 0
           ? `已选择 ${selectedGroupIds.length} 个星球`
           : chrome.i18n.getMessage("extraConfigZsxqSelectGroups")}
       </Button>
 
-      <Modal isOpen={isOpen} onOpenChange={setIsOpen} size="md" placement="center" backdrop="blur">
-        <ModalContent>
-          <ModalHeader>{chrome.i18n.getMessage("extraConfigZsxqConfigureGroups")}</ModalHeader>
-          <ModalBody>
-            <div className="space-y-4">
-              {isLoading ? (
-                <div className="py-4 text-center">{chrome.i18n.getMessage("extraConfigZsxqLoading")}</div>
-              ) : groups.length === 0 ? (
-                <div className="py-4 text-center text-gray-500">
-                  {chrome.i18n.getMessage("extraConfigZsxqNoGroups")}
-                </div>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {groups.map((group) => (
-                    <Button
-                      key={group.group_id}
-                      variant={selectedGroupIds.includes(String(group.group_id)) ? "solid" : "light"}
-                      color={selectedGroupIds.includes(String(group.group_id)) ? "primary" : "default"}
-                      onPress={() => handleSelectGroup(group.group_id)}
-                      className="flex-none">
-                      {group.name}
-                    </Button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </ModalBody>
-          <ModalFooter>
-            <Button variant="light" onPress={() => setIsOpen(false)}>
-              {chrome.i18n.getMessage("extraConfigZsxqCancel")}
-            </Button>
-            <Button variant="solid" onPress={handleSave}>
-              {chrome.i18n.getMessage("extraConfigZsxqSaveConfig")}
-            </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
+      <Modal.Backdrop isOpen={isOpen} onOpenChange={setIsOpen} variant="blur">
+        <Modal.Container size="md" placement="center">
+          <Modal.Dialog>
+            <Modal.CloseTrigger aria-label={chrome.i18n.getMessage("extraConfigZsxqCancel")} />
+            <Modal.Header>
+              <Modal.Heading>{chrome.i18n.getMessage("extraConfigZsxqConfigureGroups")}</Modal.Heading>
+            </Modal.Header>
+            <Modal.Body>
+              <div className="flex flex-col gap-4">
+                {isLoading ? (
+                  <div className="py-4 text-center text-sm text-muted">
+                    {chrome.i18n.getMessage("extraConfigZsxqLoading")}
+                  </div>
+                ) : groups.length === 0 ? (
+                  <div className="py-4 text-center text-sm text-muted">
+                    {chrome.i18n.getMessage("extraConfigZsxqNoGroups")}
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {groups.map((group) => (
+                      <Button
+                        key={group.group_id}
+                        size="sm"
+                        variant={selectedGroupIds.includes(String(group.group_id)) ? "primary" : "secondary"}
+                        onPress={() => handleSelectGroup(group.group_id)}
+                        className="flex-none">
+                        {group.name}
+                      </Button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </Modal.Body>
+            <Modal.Footer>
+              <Button variant="ghost" onPress={() => setIsOpen(false)}>
+                {chrome.i18n.getMessage("extraConfigZsxqCancel")}
+              </Button>
+              <Button variant="primary" onPress={handleSave}>
+                {chrome.i18n.getMessage("extraConfigZsxqSaveConfig")}
+              </Button>
+            </Modal.Footer>
+          </Modal.Dialog>
+        </Modal.Container>
+      </Modal.Backdrop>
     </>
   );
 }

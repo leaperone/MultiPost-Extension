@@ -1,4 +1,4 @@
-import { Checkbox, Image, Link } from "@heroui/react";
+import { Checkbox, Link } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import type { PlatformInfo, SyncData } from "~sync/common";
 import ExtraInfoConfig from "./ExtraInfoConfig";
@@ -21,53 +21,60 @@ export default function PlatformCheckbox({
   const profileUrl = platformInfo.accountInfo?.profileUrl || platformInfo.homeUrl;
 
   return (
-    <div className="flex items-center p-2 transition-colors rounded-lg hover:bg-default-100">
-      <div className="flex items-center flex-1 gap-2">
+    <div className="flex items-center gap-2 rounded-lg p-2 transition-colors duration-fast ease-standard hover:bg-default">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         <Checkbox
           isSelected={isSelected}
           isDisabled={isDisabled}
-          onChange={(e) => onChange(platformInfo.name, e.target.checked)}
-          size="sm"
-        />
+          onChange={(checked) => onChange(platformInfo.name, checked)}
+          aria-label={platformInfo.platformName}>
+          <Checkbox.Content className="flex items-center">
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
+          </Checkbox.Content>
+        </Checkbox>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex min-w-0 items-center gap-1.5">
           {platformInfo.iconifyIcon ? (
-            <Icon icon={platformInfo.iconifyIcon} className="w-5 h-5" />
+            <Icon icon={platformInfo.iconifyIcon} className="size-5 shrink-0" />
           ) : (
             platformInfo.faviconUrl && (
-              <Image
+              <img
                 src={platformInfo.faviconUrl}
                 alt={platformInfo.platformName}
                 width={20}
                 height={20}
-                className="rounded-sm"
+                className="size-5 shrink-0 rounded-sm"
               />
             )
           )}
 
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <Link
               href={platformInfo.homeUrl}
-              isExternal
-              className="transition-colors text-foreground hover:text-primary">
-              <span className="text-sm font-medium truncate">{platformInfo.platformName}</span>
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground transition-colors duration-fast ease-standard hover:text-accent">
+              <span className="truncate text-sm font-medium">{platformInfo.platformName}</span>
             </Link>
 
             {platformInfo.accountInfo && (
-              <div className="flex items-center gap-1">
+              <div className="flex min-w-0 items-center gap-1">
                 {platformInfo.accountInfo.avatarUrl && (
-                  <Image
+                  <img
                     src={platformInfo.accountInfo.avatarUrl}
                     alt={`${platformInfo.platformName}用户头像`}
                     width={18}
                     height={18}
-                    className="rounded-full"
+                    className="size-[18px] shrink-0 rounded-full"
                   />
                 )}
                 <Link
                   href={profileUrl}
-                  isExternal
-                  className="text-xs text-default-600 hover:text-primary truncate max-w-[120px] flex items-center gap-1">
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex max-w-[120px] items-center gap-1 truncate text-xs text-muted transition-colors duration-fast ease-standard hover:text-accent">
                   {platformInfo.accountInfo.username}
                 </Link>
               </div>

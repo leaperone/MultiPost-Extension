@@ -1,12 +1,14 @@
 import "~style.css";
 import cssText from "data-text:~style.css";
-import { Button, HeroUIProvider, Image, Switch } from "@heroui/react";
+import { Button, Switch } from "@heroui/react";
 import { Storage } from "@plasmohq/storage";
 import { CheckCircle2, ExternalLink, Loader2, RefreshCw, XCircle } from "lucide-react";
-import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { initErrorReporter } from "~observability/error-reporter";
 import { refreshAccountInfoMap, refreshAllAccountInfo } from "~sync/account";
 import type { AccountInfo } from "~sync/common";
+
+initErrorReporter("page");
 
 const storage = new Storage({
   area: "local",
@@ -41,7 +43,7 @@ const RefreshAccounts = () => {
     errors: {},
   });
   const [autoClose, setAutoClose] = useState(true);
-  const autoCloseTimerRef = useRef<number>();
+  const autoCloseTimerRef = useRef<number | undefined>(undefined);
 
   const refreshAccounts = useCallback(async () => {
     setState((prev) => ({ ...prev, isLoading: true, error: null }));
@@ -75,8 +77,7 @@ const RefreshAccounts = () => {
     }
   }, []);
 
-  const handleAutoCloseChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const checked = event.target.checked;
+  const handleAutoCloseChange = async (checked: boolean) => {
     // 切换 autoClose 时清除之前的定时器
     if (autoCloseTimerRef.current) {
       clearTimeout(autoCloseTimerRef.current);
@@ -113,112 +114,111 @@ const RefreshAccounts = () => {
   }, []);
 
   return (
-    <HeroUIProvider>
-      <div className="min-h-screen bg-gray-50/30">
-        <div className="p-6 mx-auto max-w-2xl">
-          <div className="p-6 bg-white rounded-lg border border-gray-200 shadow-sm">
-            <div className="flex flex-col justify-center items-center mb-8">
-              <Image src={chrome.runtime.getURL("assets/icon.png")} alt="logo" className="mb-3 w-16 h-16 rounded-lg" />
-              <a
-                href="https://multipost.app"
-                target="_blank"
-                className="inline-flex items-center hover:text-blue-600"
-                rel="noreferrer">
-                <h1 className="text-2xl font-semibold">{chrome.i18n.getMessage("refreshAccountsTitle")}</h1>
-              </a>
-            </div>
-
-            {/* 刷新按钮和自动关闭设置 */}
-            <div className="flex justify-between items-center mb-6">
-              <Button variant="ghost" className="h-10" onPress={refreshAccounts} isDisabled={state.isLoading}>
-                <RefreshCw className={`w-4 h-4 mr-2 ${state.isLoading ? "animate-spin" : ""}`} />
-                {chrome.i18n.getMessage("refreshAccountsButton")}
-              </Button>
-
-              <div className="flex gap-2 items-center">
-                <Switch
-                  isSelected={autoClose}
-                  onChange={handleAutoCloseChange}
-                  className="data-[state=checked]:bg-primary-600"
-                />
-                <span className="text-sm text-gray-600">{chrome.i18n.getMessage("refreshAccountsAutoClose")}</span>
-              </div>
-            </div>
-
-            {/* 加载状态 */}
-            {state.isLoading && (
-              <div className="flex justify-center items-center p-4">
-                <Loader2 className="w-6 h-6 animate-spin text-primary-600" />
-                <span className="ml-2 text-gray-600">{chrome.i18n.getMessage("refreshAccountsLoading")}</span>
-              </div>
-            )}
-
-            {/* 错误状态 */}
-            {state.error && (
-              <div className="flex justify-center items-center p-4 mb-4 bg-red-50 rounded-lg">
-                <XCircle className="w-5 h-5 text-red-500" />
-                <span className="ml-2 text-red-700">{state.error}</span>
-              </div>
-            )}
-
-            {/* 账户列表 */}
-            {!state.isLoading && !state.error && (
-              <div className="space-y-4">
-                {Object.entries(refreshAccountInfoMap).map(([platform, info]) => {
-                  const account = state.accounts[platform];
-                  const error = state.errors[platform];
-
-                  return (
-                    <div key={platform} className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                      <div className="flex flex-1 items-center">
-                        <img
-                          src={account?.avatarUrl || info.faviconUrl}
-                          alt={info.platformName}
-                          className={`w-10 h-10 ${account?.avatarUrl ? "rounded-full" : "rounded-md"}`}
-                        />
-                        <div className="flex-1 ml-3">
-                          <div className="flex justify-between items-center">
-                            <div>
-                              <div className="font-medium text-gray-900">
-                                {account?.username || chrome.i18n.getMessage("optionsNotLoggedIn")}
-                              </div>
-                              <div className="text-sm text-gray-500">{info.platformName}</div>
-                            </div>
-                            <a
-                              href={info.homeUrl}
-                              target="_blank"
-                              className="ml-2 text-gray-500 hover:text-gray-700"
-                              rel="noreferrer">
-                              <ExternalLink className="w-4 h-4" />
-                            </a>
-                          </div>
-                          {error && <div className="mt-1 text-sm text-red-500">{error}</div>}
-                        </div>
-                      </div>
-                      {account ? (
-                        <CheckCircle2 className="ml-4 w-5 h-5 text-green-500 shrink-0" />
-                      ) : (
-                        <XCircle className="ml-4 w-5 h-5 text-red-500 shrink-0" />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* 无账户状态 */}
-            {!state.isLoading &&
-              !state.error &&
-              Object.keys(state.accounts).length === 0 &&
-              Object.keys(state.errors).length === 0 && (
-                <div className="flex flex-col justify-center items-center p-8 text-center">
-                  <div className="text-gray-500">{chrome.i18n.getMessage("refreshAccountsNoAccounts")}</div>
-                </div>
-              )}
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto max-w-2xl p-6">
+        <div className="flex flex-col gap-6 rounded-xl border bg-surface p-6">
+          <div className="flex flex-col items-center justify-center gap-3">
+            <img src={chrome.runtime.getURL("assets/icon.png")} alt="logo" className="size-16 rounded-xl" />
+            <a
+              href="https://multipost.app"
+              target="_blank"
+              className="inline-flex items-center text-foreground transition-colors duration-fast ease-standard hover:text-accent"
+              rel="noreferrer">
+              <h1 className="text-2xl font-semibold">{chrome.i18n.getMessage("refreshAccountsTitle")}</h1>
+            </a>
           </div>
+
+          {/* 刷新按钮和自动关闭设置 */}
+          <div className="flex items-center justify-between gap-4">
+            <Button variant="secondary" className="h-10" onPress={refreshAccounts} isDisabled={state.isLoading}>
+              <RefreshCw className={`size-4 ${state.isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
+              {chrome.i18n.getMessage("refreshAccountsButton")}
+            </Button>
+
+            <Switch isSelected={autoClose} onChange={handleAutoCloseChange} size="sm">
+              <Switch.Content className="flex items-center gap-2">
+                <Switch.Control>
+                  <Switch.Thumb />
+                </Switch.Control>
+                <span className="text-sm text-muted">{chrome.i18n.getMessage("refreshAccountsAutoClose")}</span>
+              </Switch.Content>
+            </Switch>
+          </div>
+
+          {/* 加载状态 */}
+          {state.isLoading && (
+            <div className="flex items-center justify-center gap-2 p-4">
+              <Loader2 className="size-5 animate-spin text-accent motion-reduce:animate-none" />
+              <span className="text-sm text-muted">{chrome.i18n.getMessage("refreshAccountsLoading")}</span>
+            </div>
+          )}
+
+          {/* 错误状态 */}
+          {state.error && (
+            <div className="flex items-center justify-center gap-2 rounded-lg bg-danger/10 p-4 text-danger">
+              <XCircle className="size-5 shrink-0" />
+              <span className="text-sm">{state.error}</span>
+            </div>
+          )}
+
+          {/* 账户列表 */}
+          {!state.isLoading && !state.error && (
+            <div className="flex flex-col gap-3">
+              {Object.entries(refreshAccountInfoMap).map(([platform, info]) => {
+                const account = state.accounts[platform];
+                const error = state.errors[platform];
+
+                return (
+                  <div key={platform} className="flex items-center justify-between gap-4 rounded-xl bg-default p-4">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <img
+                        src={account?.avatarUrl || info.faviconUrl}
+                        alt={info.platformName}
+                        className={`size-10 shrink-0 ${account?.avatarUrl ? "rounded-full" : "rounded-md"}`}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="truncate font-medium text-foreground">
+                              {account?.username || chrome.i18n.getMessage("optionsNotLoggedIn")}
+                            </div>
+                            <div className="text-xs text-muted">{info.platformName}</div>
+                          </div>
+                          <a
+                            href={info.homeUrl}
+                            target="_blank"
+                            className="shrink-0 text-muted transition-colors duration-fast ease-standard hover:text-foreground"
+                            aria-label={info.platformName}
+                            rel="noreferrer">
+                            <ExternalLink className="size-4" />
+                          </a>
+                        </div>
+                        {error && <div className="mt-1 text-xs text-danger">{error}</div>}
+                      </div>
+                    </div>
+                    {account ? (
+                      <CheckCircle2 className="size-5 shrink-0 text-foreground" />
+                    ) : (
+                      <XCircle className="size-5 shrink-0 text-danger" />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* 无账户状态 */}
+          {!state.isLoading &&
+            !state.error &&
+            Object.keys(state.accounts).length === 0 &&
+            Object.keys(state.errors).length === 0 && (
+              <div className="flex flex-col items-center justify-center p-8 text-center">
+                <div className="text-sm text-muted">{chrome.i18n.getMessage("refreshAccountsNoAccounts")}</div>
+              </div>
+            )}
         </div>
       </div>
-    </HeroUIProvider>
+    </div>
   );
 };
 

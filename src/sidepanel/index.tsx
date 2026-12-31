@@ -1,8 +1,10 @@
 import "~style.css";
 import cssText from "data-text:~style.css";
-import { HeroUIProvider } from "@heroui/react";
 import { useEffect, useState } from "react";
 import TabsManager from "~components/Sidepanel/Tabs/TabsManager";
+import { initErrorReporter } from "~observability/error-reporter";
+
+initErrorReporter("page");
 
 export function getShadowContainer() {
   return document.querySelector("#test-shadow").shadowRoot.querySelector("#plasmo-shadow-container");
@@ -43,11 +45,9 @@ function SidePanel() {
   }
 
   return (
-    <HeroUIProvider>
-      <div className="min-h-screen bg-default-50">
-        <TabsManager />
-      </div>
-    </HeroUIProvider>
+    <div className="min-h-screen bg-background p-4 text-foreground">
+      <TabsManager />
+    </div>
   );
 }
 

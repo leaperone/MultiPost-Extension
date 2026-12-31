@@ -1,4 +1,5 @@
 import { type SyncData, type SyncDataPlatform, injectScriptsToTabs } from "~sync/common";
+import { resolveMessageIssuerOrigin } from "../publish-popup-context";
 
 // Tab Manager || 标签页管理 || START
 export interface TabManagerMessage {
@@ -36,7 +37,7 @@ export const addTabsManagerMessages = (data: TabManagerMessage) => {
 export const tabsManagerHandleTabUpdated = handleTabUpdated;
 export const tabsManagerHandleTabRemoved = handleTabRemoved;
 
-export const tabsManagerMessageHandler = (request, _sender, sendResponse) => {
+export const tabsManagerMessageHandler = (request, sender, sendResponse) => {
   if (request.type === "MULTIPOST_EXTENSION_REQUEST_PUBLISH_RELOAD") {
     const { tabId } = request.data;
     const info = tabsManagerMessages.find((group) => group.tabs.some((t) => t.tab.id === tabId));
@@ -61,8 +62,9 @@ export const tabsManagerMessageHandler = (request, _sender, sendResponse) => {
   }
   if (request.type === "MULTIPOST_EXTENSION_TABS_MANAGER_REQUEST_ADD_TABS") {
     const { data, tabs } = request;
+    const issuerOrigin = resolveMessageIssuerOrigin(sender);
     addTabsManagerMessages({
-      syncData: data,
+      syncData: data ? { ...data, issuerOrigin } : data,
       tabs: tabs.map((t: { tab: chrome.tabs.Tab; platformInfo: SyncDataPlatform }) => ({
         tab: t.tab,
         platformInfo: t.platformInfo,

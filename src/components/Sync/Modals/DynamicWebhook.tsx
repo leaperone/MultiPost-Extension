@@ -1,5 +1,4 @@
-import { Button, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from "@heroui/react";
-import { Input } from "@heroui/react";
+import { Button, Input, Modal, Spinner } from "@heroui/react";
 import { CheckCircle2, Plus, Settings, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getExtraConfig, saveExtraConfig } from "~sync/extraconfig";
@@ -30,7 +29,6 @@ const SUPPORTED_WEBHOOKS = {
   },
 };
 
-// URL 验证函数
 const isValidUrl = (url: string): boolean => {
   try {
     const urlObj = new URL(url);
@@ -104,7 +102,6 @@ export default function DynamicWebhook({ platformKey }: WebhookProps) {
   const [urlStates, setUrlStates] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    // 加载已保存的webhook配置
     const loadConfig = async () => {
       const config = await getExtraConfig<WebhookConfig>(platformKey);
       if (config && config.urls.length > 0) {
@@ -120,7 +117,6 @@ export default function DynamicWebhook({ platformKey }: WebhookProps) {
     const newUrls = [...urls];
     newUrls[index] = value;
     setUrls(newUrls);
-    // 清除该URL的状态
     setUrlStates((prev) => {
       const newStates = { ...prev };
       delete newStates[index];
@@ -135,7 +131,6 @@ export default function DynamicWebhook({ platformKey }: WebhookProps) {
   const removeUrl = (index: number) => {
     const newUrls = urls.filter((_, i) => i !== index);
     setUrls(newUrls.length > 0 ? newUrls : [""]);
-    // 清除该URL的状态
     setUrlStates((prev) => {
       const newStates = { ...prev };
       delete newStates[index];
@@ -167,10 +162,8 @@ export default function DynamicWebhook({ platformKey }: WebhookProps) {
   };
 
   const handleSave = async () => {
-    // 过滤掉空的URL
     const validUrls = urls.filter((url) => url.trim() !== "");
 
-    // 验证所有URL
     const invalidUrls = validUrls.filter((url) => !isValidUrl(url));
     if (invalidUrls.length > 0) {
       alert(chrome.i18n.getMessage("extraConfigWebhookInvalidUrl"));
@@ -183,75 +176,87 @@ export default function DynamicWebhook({ platformKey }: WebhookProps) {
 
   return (
     <>
-      <Button variant="light" size="sm" onPress={() => setIsOpen(true)} className="flex items-center gap-1">
-        <Settings className="w-4 h-4" />
+      <Button variant="ghost" size="sm" onPress={() => setIsOpen(true)}>
+        <Settings className="size-4" />
         {chrome.i18n.getMessage("extraConfigWebhookConfigure")}
       </Button>
-      <Modal isOpen={isOpen} onOpenChange={setIsOpen} size="md" placement="center" backdrop="blur">
-        <ModalContent>
-          <ModalHeader>{chrome.i18n.getMessage("extraConfigWebhookConfigure")}</ModalHeader>
-          <ModalBody>
-            <div className="mb-4 text-sm text-gray-500">
-              <p>{chrome.i18n.getMessage("extraConfigWebhookSupportedPlatforms")}</p>
-              <div className="flex flex-wrap gap-2">
-                {Object.values(SUPPORTED_WEBHOOKS).map((webhook) => (
-                  <p key={webhook.hostname}>
-                    <a href={webhook.docs} target="_blank" rel="noopener noreferrer" className="text-blue-500">
-                      {webhook.name}
-                    </a>
-                  </p>
-                ))}
-              </div>
-            </div>
-            <div className="space-y-2">
-              {urls.map((url, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <Input
-                    placeholder={chrome.i18n.getMessage("extraConfigWebhookEnterUrl")}
-                    value={url}
-                    onChange={(e) => handleUrlChange(index, e.target.value)}
-                    className={`flex-1 ${
-                      urlStates[index] === false
-                        ? "border-red-500"
-                        : urlStates[index] === true
-                          ? "border-green-500"
-                          : ""
-                    }`}
-                  />
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    isLoading={checkingStates[index]}
-                    onPress={() => checkUrl(index)}
-                    className="min-w-[80px]">
-                    {!checkingStates[index] && (
-                      <>
-                        <CheckCircle2 className="w-4 h-4 mr-1" />
-                        {chrome.i18n.getMessage("extraConfigWebhookTest")}
-                      </>
-                    )}
-                  </Button>
-                  <Button variant="ghost" size="sm" onPress={() => removeUrl(index)} disabled={urls.length === 1}>
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+      <Modal.Backdrop isOpen={isOpen} onOpenChange={setIsOpen} variant="blur">
+        <Modal.Container size="md" placement="center">
+          <Modal.Dialog>
+            <Modal.CloseTrigger aria-label={chrome.i18n.getMessage("extraConfigWebhookCancel")} />
+            <Modal.Header>
+              <Modal.Heading>{chrome.i18n.getMessage("extraConfigWebhookConfigure")}</Modal.Heading>
+            </Modal.Header>
+            <Modal.Body>
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5 text-sm text-muted">
+                  <p>{chrome.i18n.getMessage("extraConfigWebhookSupportedPlatforms")}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {Object.values(SUPPORTED_WEBHOOKS).map((webhook) => (
+                      <a
+                        key={webhook.hostname}
+                        href={webhook.docs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-accent underline underline-offset-2 transition-colors duration-fast ease-standard hover:opacity-80">
+                        {webhook.name}
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              ))}
-            </div>
-            <Button variant="light" onPress={addUrl} className="flex items-center gap-2 mt-4">
-              <Plus className="w-4 h-4" />
-              {chrome.i18n.getMessage("extraConfigWebhookAdd")}
-            </Button>
-          </ModalBody>
-          <ModalFooter>
-            <Button variant="light" onPress={() => setIsOpen(false)}>
-              {chrome.i18n.getMessage("extraConfigWebhookCancel")}
-            </Button>
-            <Button variant="solid" onPress={handleSave}>
-              {chrome.i18n.getMessage("extraConfigWebhookSaveConfig")}
-            </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>
+                <div className="flex flex-col gap-2">
+                  {urls.map((url, index) => (
+                    <div key={index} className="flex items-center gap-2">
+                      <Input
+                        placeholder={chrome.i18n.getMessage("extraConfigWebhookEnterUrl")}
+                        value={url}
+                        onChange={(e) => handleUrlChange(index, e.target.value)}
+                        className={`flex-1 ${urlStates[index] === false ? "ring-1 ring-danger" : ""}`}
+                      />
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        isPending={Boolean(checkingStates[index])}
+                        onPress={() => checkUrl(index)}
+                        className="min-w-[80px]">
+                        {checkingStates[index] ? (
+                          <Spinner size="sm" />
+                        ) : (
+                          <>
+                            <CheckCircle2 className="size-4" />
+                            {chrome.i18n.getMessage("extraConfigWebhookTest")}
+                          </>
+                        )}
+                      </Button>
+                      <Button
+                        isIconOnly
+                        variant="ghost"
+                        size="sm"
+                        onPress={() => removeUrl(index)}
+                        isDisabled={urls.length === 1}
+                        aria-label="Remove Webhook">
+                        <Trash2 className="size-4" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+                <Button variant="secondary" size="sm" onPress={addUrl} className="self-start">
+                  <Plus className="size-4" />
+                  {chrome.i18n.getMessage("extraConfigWebhookAdd")}
+                </Button>
+              </div>
+            </Modal.Body>
+            <Modal.Footer>
+              <Button variant="ghost" onPress={() => setIsOpen(false)}>
+                {chrome.i18n.getMessage("extraConfigWebhookCancel")}
+              </Button>
+              <Button variant="primary" onPress={handleSave}>
+                {chrome.i18n.getMessage("extraConfigWebhookSaveConfig")}
+              </Button>
+            </Modal.Footer>
+          </Modal.Dialog>
+        </Modal.Container>
+      </Modal.Backdrop>
     </>
   );
 }

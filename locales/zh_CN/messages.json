@@ -314,22 +314,6 @@
     "message": "标签管理",
     "description": "侧边栏标签管理器选项卡的标题"
   },
-  "sidepanelTabSummary": {
-    "message": "$1 个标签页，$2 个分组",
-    "description": "侧边栏中的标签页和分组数量"
-  },
-  "sidepanelLoading": {
-    "message": "正在加载标签页…",
-    "description": "侧边栏加载状态"
-  },
-  "sidepanelLoadError": {
-    "message": "无法加载标签页",
-    "description": "侧边栏错误状态"
-  },
-  "sidepanelRetry": {
-    "message": "重试",
-    "description": "侧边栏重试按钮"
-  },
   "sidepanelContentManager": {
     "message": "笔记收藏",
     "description": "侧边栏内容管理器选项卡的标题"
@@ -1171,5 +1155,100 @@
   "platformTencentVideo": {
     "message": "腾讯视频",
     "description": "腾讯视频 平台名称"
+  },
+  "publishStatusRunning": {
+    "message": "正在填写…"
+  },
+  "publishStatusRunningElapsed": {
+    "message": "正在填写… 已用 $MIN$ 分钟",
+    "placeholders": {
+      "min": {
+        "content": "$1"
+      }
+    }
+  },
+  "publishStatusFilled": {
+    "message": "已填写，请到页面检查后发布"
+  },
+  "publishStatusFilledAuto": {
+    "message": "已执行发布，请到页面确认结果"
+  },
+  "publishStatusNeedsUser": {
+    "message": "已填好，需要你补充"
+  },
+  "publishStatusFailed": {
+    "message": "填写失败：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "publishErrorNoResult": {
+    "message": "脚本没有返回结果，可能页面已改版或脚本出错"
+  },
+  "publishSummaryRunning": {
+    "message": "正在填写 $DONE$/$TOTAL$",
+    "placeholders": {
+      "done": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "publishSummaryAllFilled": {
+    "message": "全部 $COUNT$ 个平台已填写",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "publishSummaryNeedsUser": {
+    "message": "已填好 $FILLED$ 个，其中 $NEEDS_USER$ 个需要你在平台补充",
+    "placeholders": {
+      "filled": {
+        "content": "$1"
+      },
+      "needs_user": {
+        "content": "$2"
+      }
+    }
+  },
+  "publishSummaryPartial": {
+    "message": "$FAILED$ 个平台失败，$FILLED$ 个已填写",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "filled": {
+        "content": "$2"
+      }
+    }
+  },
+  "publishSummaryPartialNeedsUser": {
+    "message": "$FAILED$ 个平台失败，$FILLED$ 个已填写（其中 $NEEDS_USER$ 个需要你在平台补充）",
+    "placeholders": {
+      "failed": {
+        "content": "$1"
+      },
+      "filled": {
+        "content": "$2"
+      },
+      "needs_user": {
+        "content": "$3"
+      }
+    }
+  },
+  "autoClosePausedOnFailure": {
+    "message": "有平台失败，已暂停自动关闭"
+  },
+  "autoClosePausedOnNeedsUser": {
+    "message": "有平台需要你补充信息，已暂停自动关闭"
+  },
+  "syncCloseTabs": {
+    "message": "同步关闭标签页"
   }
 }

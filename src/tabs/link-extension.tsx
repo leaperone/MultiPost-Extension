@@ -1,9 +1,12 @@
 import "~style.css";
 import cssText from "data-text:~style.css";
-import { Button, HeroUIProvider, Image } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { Storage } from "@plasmohq/storage";
 import { CheckCircle2, Shield, ShieldAlert, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
+import { initErrorReporter } from "~observability/error-reporter";
+
+initErrorReporter("page");
 
 export function getShadowContainer() {
   return document.querySelector("#test-shadow").shadowRoot.querySelector("#plasmo-shadow-container");
@@ -45,7 +48,6 @@ const LinkExtension = () => {
       // 解码 base64 并解析 JSON
       const decodedParams = JSON.parse(atob(encodedParams));
       setParams(decodedParams);
-      console.log("decodedParams", decodedParams);
     } catch (error) {
       console.error("Error parsing parameters:", error);
       setParams({
@@ -103,68 +105,64 @@ const LinkExtension = () => {
   };
 
   return (
-    <HeroUIProvider>
-      <div className="min-h-screen bg-gray-50/30">
-        <div className="max-w-md p-6 mx-auto">
-          <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
-            <div className="flex flex-col items-center justify-center mb-8">
-              <Image src={chrome.runtime.getURL("assets/icon.png")} alt="logo" className="w-16 h-16 mb-3 rounded-lg" />
-              <a
-                href="https://multipost.app"
-                target="_blank"
-                className="inline-flex items-center hover:text-blue-600"
-                rel="noreferrer">
-                <h1 className="text-2xl font-semibold">{chrome.i18n.getMessage("optionsTitle")}</h1>
-              </a>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 mb-6 ju">
-              <ShieldAlert className="w-6 h-6 text-amber-500" />
-              <h1 className="text-xl font-semibold text-gray-900">{chrome.i18n.getMessage("linkExtensionTitle")}</h1>
-            </div>
-
-            {!feedback && (
-              <div className="flex gap-3 pt-2">
-                <Button
-                  variant="ghost"
-                  className="flex-1 h-10"
-                  onPress={() => handleLinkExtension(false)}
-                  disabled={isProcessing}>
-                  <XCircle className="w-4 h-4 mr-2" />
-                  {chrome.i18n.getMessage("linkExtensionReject")}
-                </Button>
-                <Button
-                  isDisabled={isProcessing}
-                  variant="solid"
-                  className="flex-1 h-10"
-                  onPress={() => handleLinkExtension(true)}>
-                  <Shield className="w-4 h-4 mr-2" />
-                  {chrome.i18n.getMessage("linkExtensionAllow")}
-                </Button>
-              </div>
-            )}
-
-            {feedback && (
-              <div
-                className={`flex items-center justify-center p-4 rounded-lg transition-all duration-300 ${
-                  feedback.type === "success" ? "bg-green-50 border-green-100" : "bg-red-50 border-red-100"
-                }`}>
-                <div className="flex items-center gap-2">
-                  {feedback.type === "success" ? (
-                    <CheckCircle2 className="w-5 h-5 text-green-500" />
-                  ) : (
-                    <XCircle className="w-5 h-5 text-red-500" />
-                  )}
-                  <span className={feedback.type === "success" ? "text-green-700" : "text-red-700"}>
-                    {feedback.message}
-                  </span>
-                </div>
-              </div>
-            )}
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto max-w-md p-6">
+        <div className="flex flex-col gap-6 rounded-xl border bg-surface p-6">
+          <div className="flex flex-col items-center justify-center gap-3">
+            <img src={chrome.runtime.getURL("assets/icon.png")} alt="logo" className="size-16 rounded-xl" />
+            <a
+              href="https://multipost.app"
+              target="_blank"
+              className="inline-flex items-center text-foreground transition-colors duration-fast ease-standard hover:text-accent"
+              rel="noreferrer">
+              <h1 className="text-2xl font-semibold">{chrome.i18n.getMessage("optionsTitle")}</h1>
+            </a>
           </div>
+
+          <div className="flex items-center justify-center gap-2.5">
+            <ShieldAlert className="size-5 shrink-0 text-warning-soft-foreground" />
+            <h2 className="text-lg font-semibold text-foreground">{chrome.i18n.getMessage("linkExtensionTitle")}</h2>
+          </div>
+
+          {!feedback && (
+            <div className="flex gap-3 pt-2">
+              <Button
+                variant="secondary"
+                className="h-10 flex-1"
+                onPress={() => handleLinkExtension(false)}
+                isDisabled={isProcessing}>
+                <XCircle className="size-4" />
+                {chrome.i18n.getMessage("linkExtensionReject")}
+              </Button>
+              <Button
+                isDisabled={isProcessing}
+                variant="primary"
+                className="h-10 flex-1"
+                onPress={() => handleLinkExtension(true)}>
+                <Shield className="size-4" />
+                {chrome.i18n.getMessage("linkExtensionAllow")}
+              </Button>
+            </div>
+          )}
+
+          {feedback && (
+            <div
+              className={`animate-fade-in flex items-center justify-center rounded-lg border p-4 ${
+                feedback.type === "success" ? "bg-default text-foreground" : "bg-danger/10 text-danger"
+              }`}>
+              <div className="flex items-center gap-2">
+                {feedback.type === "success" ? (
+                  <CheckCircle2 className="size-5 shrink-0 text-foreground" />
+                ) : (
+                  <XCircle className="size-5 shrink-0 text-danger" />
+                )}
+                <span className="text-sm font-medium">{feedback.message}</span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
-    </HeroUIProvider>
+    </div>
   );
 };
 

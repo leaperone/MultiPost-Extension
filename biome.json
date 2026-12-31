@@ -8,7 +8,8 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "include": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.json", "**/*.css"]
+    "include": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.json", "**/*.css"],
+    "ignore": ["src/publish-process-contract/**", "src/background/stage-probes.js"]
   },
   "formatter": {
     "enabled": true,

@@ -1,5 +1,49 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap");
+@import "tailwindcss" source(".");
+@import "@heroui/styles/css";
+@import "./styles/theme.css";
+@custom-variant dark (&:is(.dark *));
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme inline {
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-secondary: var(--default);
+  --color-secondary-foreground: var(--default-foreground);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--surface-foreground);
+  --color-popover: var(--overlay);
+  --color-popover-foreground: var(--overlay-foreground);
+  --color-muted-foreground: var(--muted);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--danger-foreground);
+  --color-ring: var(--focus);
+  --color-input: var(--field-background);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  .checkbox {
+    --field-border-width: 1px;
+    --border-width-field: 1px;
+    --field-border: color-mix(in oklab, var(--default-foreground) 50%, var(--surface));
+    --field-border-hover: color-mix(in oklab, var(--default-foreground) 68%, var(--surface));
+  }
+
+  .checkbox__control {
+    border-width: 1px;
+  }
+
+  .switch {
+    --switch-control-bg: color-mix(in oklab, var(--default-foreground) 50%, var(--surface));
+    --switch-control-bg-hover: color-mix(in oklab, var(--default-foreground) 62%, var(--surface));
+  }
+}
