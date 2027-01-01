@@ -79,6 +79,7 @@ export interface ArticleData {
   cover: FileData;
   htmlContent: string;
   markdownContent: string;
+  content?: string; // API-created tasks may carry the body here instead of htmlContent
   images?: FileData[]; // 发布时可不提供该字段
   tags?: string[];
   category?: string | number; // 平台分类 ID 或名称
