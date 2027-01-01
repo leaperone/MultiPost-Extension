@@ -6,6 +6,7 @@ import { AlertCircle, CheckCircle2, Loader2, RefreshCw, X, XCircle } from "lucid
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { initErrorReporter } from "~observability/error-reporter";
+import { resolveArticleBody } from "~sync/article-body";
 import {
   type ArticleData,
   type DynamicData,
@@ -94,7 +95,8 @@ export default function Publish() {
   async function processArticle(data: SyncData): Promise<SyncData> {
     setNotice(chrome.i18n.getMessage("processingContent"));
     const parser = new DOMParser();
-    const { htmlContent, markdownContent, images, cover } = data.data as ArticleData;
+    const { images, cover } = data.data as ArticleData;
+    const { htmlContent, markdownContent } = resolveArticleBody(data.data as ArticleData);
     const doc = parser.parseFromString(htmlContent, "text/html");
     const imgElements = Array.from(doc.getElementsByTagName("img")) as HTMLImageElement[];
     const blobUrls: string[] = [];
