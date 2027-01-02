@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="MultiPost — Write once, publish everywhere">
+  <rect width="1280" height="320" fill="#F7F7F8"/>
+  <rect x="28" y="28" width="1224" height="264" rx="18" fill="#FFFFFF" stroke="#D8DAE0" stroke-width="2"/>
+  <rect x="56" y="76" width="168" height="168" rx="20" fill="#121214"/>
+  <text x="260" y="130" font-family="system-ui, Segoe UI, sans-serif" font-size="64" font-weight="700" fill="#2C2E33">MultiPost</text>
+  <text x="260" y="180" font-family="system-ui, Segoe UI, sans-serif" font-size="28" fill="#6B7080">Write once, publish everywhere</text>
+  <text x="260" y="220" font-family="system-ui, Segoe UI, sans-serif" font-size="22" fill="#6B7080">Browser extension · Web workspace · Desktop</text>
+  <rect x="1048" y="132" width="176" height="56" rx="12" fill="#3B5CCC"/>
+  <text x="1136" y="168" text-anchor="middle" font-family="system-ui, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">multipost.app</text>
+</svg>

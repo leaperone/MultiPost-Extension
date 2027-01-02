@@ -11,6 +11,13 @@
 > 一个用于在多个社交平台上发布内容的浏览器扩展。
 
 ⭐ If you find this project helpful, please consider giving it a star! Your support helps us grow and improve! ⭐
+
+<p>
+<a href="https://multipost.app">
+  <img src="docs/banners/multipost-readme-banner-1280x320.png" alt="MultiPost — Write once, publish everywhere" width="1280" />
+</a>
+</p>
+
 </div>
 
 ## Open-source snapshot / 开源部分
@@ -39,6 +46,16 @@ This extension solves the pain points of content creators when publishing across
 - [Chrome extension - ![Chrome Web Store Version Chrome网上商店版本](https://img.shields.io/chrome-web-store/v/dhohkaclnjgcikfoaacfgijgjgceofih)](https://chromewebstore.google.com/detail/multipost/dhohkaclnjgcikfoaacfgijgjgceofih) ![Chrome Web Store Users Chrome网上商店用户](https://img.shields.io/chrome-web-store/users/dhohkaclnjgcikfoaacfgijgjgceofih) ![Chrome Web Store Last Updated](https://img.shields.io/chrome-web-store/last-updated/dhohkaclnjgcikfoaacfgijgjgceofih)
 - [Edge extension - ![](https://img.shields.io/badge/dynamic/json?label=edge%20add-on&prefix=v&query=%24.version&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fckoiphiceimehjkolnfffgbmihoppgjg)](https://microsoftedge.microsoft.com/addons/detail/multipost/ckoiphiceimehjkolnfffgbmihoppgjg) [![](https://img.shields.io/badge/dynamic/json?label=users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fckoiphiceimehjkolnfffgbmihoppgjg)](https://microsoftedge.microsoft.com/addons/detail/multipost/ckoiphiceimehjkolnfffgbmihoppgjg)
 <!-- ![Edge add-on last updated](https://img.shields.io/badge/dynamic/json?label=last%20updated&query=%24.lastUpdateDate&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fckoiphiceimehjkolnfffgbmihoppgjg) -->
+
+
+## Featured / Listed in
+
+Open-source directories and lists that include MultiPost (updated as listings land):
+
+- Website: [multipost.app](https://multipost.app)
+- Chrome Web Store / Edge Add-ons — see links above
+
+Community awesome-list submissions are prepared separately; this section will link merged listings when available.
 
 ## Star History
 
